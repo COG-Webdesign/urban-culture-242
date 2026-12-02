@@ -65,18 +65,14 @@
         },
         {
           "theme": "Peinture",
-          "title": "De Nouvelle Vie aux peintres de Poto-Poto",
+          "title": "Les générations de peintres de Poto-Poto",
           "paragraphs": [
-            "Le 19 août 2024, Urban Culture 242 a relayé un extrait de Nouvelle Vie, film de Richi Mbebele. Le synopsis présente Michael, un peintre qui entre dans la vie de Gladys au moment où elle cherche à changer de trajectoire. Cette figure de peintre au cinéma donne l’occasion de regarder comment la peinture se transmet à Brazzaville.",
-            "À Poto-Poto, l’école de peinture forme des artistes depuis 1951. En mars 2023, une exposition organisée par l’UNESCO à Brazzaville a réuni des œuvres de plusieurs générations issues de l’école. Les images de l’exposition permettent de comparer leurs compositions et leurs palettes."
+            "Les 27 et 28 mars 2023, à Brazzaville, une exposition organisée par l’UNESCO a réuni des œuvres de plusieurs générations d’artistes formés à l’École de peinture de Poto-Poto.",
+            "Fondée en 1951, cette école est un lieu de transmission qui a notamment marqué le parcours de Marcel Gotène. Les photographies de l’exposition permettent de comparer les palettes et les compositions des œuvres présentées."
           ],
           "links": [
             {
-              "label": "Revoir le Reel de Nouvelle Vie",
-              "url": "https://www.instagram.com/urban_culture_242/reel/C-2tirTsiuv/"
-            },
-            {
-              "label": "Voir les œuvres exposées à Brazzaville",
+              "label": "Voir les œuvres exposées et le dossier de l’UNESCO",
               "url": "https://www.unesco.org/fr/articles/exposition-de-peintures-organisee-par-lunesco-brazzaville"
             }
           ]
