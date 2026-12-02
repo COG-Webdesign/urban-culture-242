@@ -38,9 +38,10 @@ jobs:
       - name: Actualiser Instagram
         id: instagram
         if: github.event_name == 'schedule' || inputs.refresh_instagram
+        env:
+          INSTAGRAM_CHROMIUM_CHANNEL: chrome
         run: |
           npm ci
-          npx playwright-core install --with-deps chromium
           npm run sync:instagram
 
       - name: Enregistrer le dernier flux valide

@@ -42,9 +42,15 @@ function validImage(raw) {
 async function collectPosts(context) {
   const page = await context.newPage();
   try {
-    await page.goto(profile, { waitUntil: "domcontentloaded", timeout: 20000 });
+    const response = await page.goto(profile, { waitUntil: "domcontentloaded", timeout: 20000 });
     const links = page.locator('a[href*="/reel/"], a[href*="/p/"]');
-    await links.first().waitFor({ timeout: 12000 });
+    try {
+      await links.first().waitFor({ state: "attached", timeout: 20000 });
+    } catch (error) {
+      if (error.name !== "TimeoutError") throw error;
+      const path = new URL(page.url()).pathname;
+      throw new Error(`Profil Instagram inaccessible depuis ce navigateur (HTTP ${response?.status() ?? "?"}, chemin ${path}).`);
+    }
     const items = await links.evaluateAll(anchors => anchors.map(anchor => ({
       url: anchor.href,
       image: anchor.querySelector("img")?.src,
