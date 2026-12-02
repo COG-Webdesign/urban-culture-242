@@ -1,0 +1,78 @@
+name: Publier Urban Culture 242
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '21 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_instagram:
+        description: Actualiser le flux Instagram avant la publication
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'schedule' || inputs.refresh_instagram
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Actualiser Instagram
+        id: instagram
+        if: github.event_name == 'schedule' || inputs.refresh_instagram
+        run: |
+          npm ci
+          npx playwright-core install --with-deps chromium
+          npm run sync:instagram
+
+      - name: Enregistrer le dernier flux valide
+        if: steps.instagram.outcome == 'success'
+        run: |
+          git add -- assets/instagram/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualiser le flux Instagram'
+          git push origin HEAD:main
+
+      - name: Préparer les fichiers publics
+        run: |
+          mkdir -p _site
+          cp -R index.html articles assets _site/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publier:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
