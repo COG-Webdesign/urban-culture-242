@@ -1,0 +1,145 @@
+.publications {
+  padding-block: clamp(105px, 12vw, 155px) clamp(55px, 8vw, 108px);
+}
+.publication-section img { height: auto; }
+.publications h1 {
+  font: 800 clamp(54px, 10vw, 128px)/.86 var(--display);
+  text-transform: uppercase;
+}
+.publication-section h2 {
+  font-size: clamp(37px, 6vw, 79px);
+}
+.publication-section h3 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.12;
+}
+.publication-section p:not(.eyebrow, .mono) {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.publication-section { margin-top: clamp(38px, 6vw, 88px); }
+.selection.publication-section { margin-top: 0; }
+.publication-section .section-heading { margin-bottom: 20px; }
+.publication-section :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.publication-section .text-link { align-items: center; min-height: 44px; }
+.publication-section .kicker, .publication-section .news-meta { color: var(--signal); }
+
+.publication-section .feature-video {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.publication-section .feature-video-copy { padding: clamp(17px, 3vw, 44px); }
+.publication-section .feature-video-copy :is(h2, h3) { margin-block: 9px; }
+.publication-section .feature-video .button { margin: 15px 12px 0 0; }
+.publication-section .feature-video-image { position: relative; display: block; min-width: 0; background: var(--ink); }
+.publication-section .feature-video-image img { aspect-ratio: 16 / 9; object-fit: cover; }
+.publication-lead { margin-bottom: 22px; }
+
+.publication-section .news-row {
+  display: grid;
+  grid-template-columns: minmax(0, .57fr) minmax(0, 1.43fr) auto;
+  gap: 8px 22px;
+  align-items: baseline;
+  padding-block: 13px;
+  border-top: 1px solid var(--line);
+}
+.publication-section .news-row:last-child { border-bottom: 1px solid var(--line); }
+.publication-section .news-row div > p { margin-top: 4px; }
+.publication-section .news-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.publication-section :is(.portrait-grid, .dispatch-grid, .poster-grid) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 40px);
+}
+.publication-section .portrait-link { display: block; }
+.publication-section .portrait-image { display: block; background: var(--panel); }
+.publication-section .portrait-image img { aspect-ratio: 16 / 9; object-fit: cover; }
+.publication-section .portrait-link:hover h3, .publication-section .dispatch a:hover { color: var(--signal); }
+.publication-section :is(.portrait-grid, .poster-grid) figcaption { padding-block: 10px; }
+.publication-section .portrait-card-vertical img { width: auto; max-width: 100%; max-height: 270px; margin-inline: auto; }
+.publication-section .poster-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--panel); }
+.publication-section .poster-grid figcaption span { display: block; margin-top: 3px; color: var(--muted); }
+.publication-section .source-note { margin-top: 18px; }
+
+.publication-section .dispatch { padding-top: 12px; border-top: 1px solid var(--line); }
+.publication-section .dispatch h3 { margin-block: 7px; }
+.publication-section .dispatch h3 span { color: var(--signal); }
+
+.editorial-summary { max-width: 62ch; margin-block: 16px 20px; line-height: 1.5; }
+.view-hero-stage .editorial-summary { margin-inline: auto; }
+.editorial-links { margin-top: 26px; }
+.editorial-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.editorial-more { margin-top: 8px; }
+.publication-section .editorial-link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0 20px;
+}
+.editorial-link-grid .text-link { width: 100%; justify-content: space-between; height: 100%; }
+.instagram-latest summary {
+  width: fit-content;
+  padding-block: 8px;
+  cursor: pointer;
+  color: var(--signal);
+}
+.demo-player-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding-inline: 0;
+}
+
+.publication-video-dialog.drawer { inset: 0; width: min(100% - 26px, 815px); margin: auto; }
+.publication-video-frame { background: var(--ink); }
+.publication-video-frame iframe { display: block; width: 100%; min-height: 200px; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.publication-video-source { min-height: 44px; margin-top: 6px; }
+
+@media (max-width: 750px) {
+  .publication-section .news-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .publication-section .news-meta { grid-column: 1 / -1; }
+  .publication-section .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .publication-section .feature-video, .publication-section .news-row,
+  .publication-section :is(.dispatch-grid, .poster-grid) { grid-template-columns: minmax(0, 1fr); }
+  .publication-section .news-links { gap: 10px; }
+  .publication-section .poster-grid img { max-height: 520px; aspect-ratio: auto; }
+  .publication-section .portrait-card-vertical img { max-height: 185px; }
+}
+
+.stage-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  margin-block: 25px clamp(26px, 4vw, 58px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.stage-feature-copy { padding: clamp(20px, 4vw, 55px); }
+.publication-section .stage-feature h3 {
+  margin-block: 9px;
+  font: 800 clamp(40px, 6vw, 85px)/.9 var(--display);
+  text-transform: uppercase;
+}
+.stage-date { margin-block: 15px 9px; color: var(--signal); }
+.stage-feature-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px; }
+.stage-feature-links .button { margin: 0; }
+.stage-feature-media a { display: block; }
+.stage-feature-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.stage-feature-media figcaption { padding: 8px 12px; color: var(--muted); font-size: 13px; }
+.publication-section .stage-dispatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 750px) {
+  .stage-feature { grid-template-columns: minmax(0, 1fr); }
+  .stage-feature-media img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 560px) {
+  .publication-section .stage-dispatches { grid-template-columns: minmax(0, 1fr); }
+}
