@@ -3,7 +3,14 @@ name: Publier Urban Culture 242
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '21 */3 * * *'
   workflow_dispatch:
+    inputs:
+      sync_instagram:
+        description: Actualiser les publications via l’API officielle Meta
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -14,25 +21,74 @@ concurrency:
 jobs:
   preparer:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
+    outputs:
+      deploy: ${{ steps.mode.outputs.deploy }}
     steps:
+      - name: Déterminer le mode de publication
+        id: mode
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          SYNC_REQUESTED: ${{ github.event_name == 'schedule' || inputs.sync_instagram }}
+        run: |
+          if [ "$SYNC_REQUESTED" = true ]; then
+            if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
+              echo 'Secret INSTAGRAM_ACCESS_TOKEN absent.'
+              if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
+              exit 0
+            fi
+            echo 'sync=true' >> "$GITHUB_OUTPUT"
+          fi
+          echo 'deploy=true' >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v6
+        if: steps.mode.outputs.deploy == 'true'
         with:
-          persist-credentials: false
+          ref: main
+          persist-credentials: ${{ steps.mode.outputs.sync == 'true' }}
+
+      - uses: actions/setup-node@v6
+        if: steps.mode.outputs.sync == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Installer les dépendances
+        if: steps.mode.outputs.sync == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Actualiser le flux Instagram
+        if: steps.mode.outputs.sync == 'true'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node scripts/sync-instagram-api.mjs
+
+      - name: Enregistrer le dernier flux valide
+        if: steps.mode.outputs.sync == 'true'
+        run: |
+          git add -- assets/instagram/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualiser le flux Instagram'
+          git push origin HEAD:main
 
       - name: Préparer les fichiers publics
+        if: steps.mode.outputs.deploy == 'true'
         run: |
           mkdir -p _site
           cp -R index.html articles assets _site/
 
       - uses: actions/upload-pages-artifact@v4
+        if: steps.mode.outputs.deploy == 'true'
         with:
           path: _site
 
   publier:
     needs: preparer
+    if: needs.preparer.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:

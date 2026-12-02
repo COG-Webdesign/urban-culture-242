@@ -1,0 +1,7 @@
+{
+  "name": "urban-culture-242-publication",
+  "private": true,
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

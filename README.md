@@ -3,3 +3,13 @@
 https://cog-webdesign.github.io/urban-culture-242/
 
 Le workflow GitHub Pages publie chaque modification de `main`. La synchronisation Instagram s’exécute depuis l’environnement local de l’équipe, qui envoie les nouvelles données et leurs images à ce dépôt. Si Instagram ne fournit pas un flux exploitable, le site garde le dernier flux publié.
+
+## Synchronisation sans ordinateur local
+
+Le workflow lit le compte professionnel `@urban_culture_242` toutes les trois heures avec [Instagram API with Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/). Il conserve le dernier flux valide lorsque Meta renvoie une erreur.
+
+1. Dans le tableau de bord de l’application Meta, sous **Instagram → API setup with Instagram Login**, générez un jeton longue durée pour ce compte avec `instagram_business_basic`.
+2. Dans **Settings → Secrets and variables → Actions** de ce dépôt, enregistrez le jeton sous `INSTAGRAM_ACCESS_TOKEN`.
+3. Dans **Actions → Publier Urban Culture 242**, lancez **Run workflow** avec l’option d’actualisation Instagram activée. Après un premier déploiement réussi via Meta, désactivez la récupération locale.
+
+Un jeton Instagram Login longue durée est valide 60 jours. Renouvelez le secret avant son expiration.
