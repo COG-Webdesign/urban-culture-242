@@ -15,3 +15,9 @@ En l’absence de clé Apify, le workflow peut lire le compte professionnel `@ur
 3. Dans **Actions → Publier Urban Culture 242**, lancez **Run workflow** avec l’option d’actualisation Instagram activée. Après un premier déploiement réussi via Meta, désactivez la récupération locale.
 
 Un jeton Instagram Login longue durée est valide 60 jours. Renouvelez le secret avant son expiration.
+
+## Rendez-vous éditoriaux
+
+Les éditions sont conservées dans `content/editions.json`. Ajoutez une édition `week` ou `month` avec un identifiant unique, une période, un visuel crédité et les sujets retenus. Pour les sorties hebdomadaires, indiquez la date du relais et utilisez le thème `Annonce` pour les titres à venir. Dans le rendez-vous du mois, citez le post source ou identifiez l’archive et la source documentaire du sujet.
+
+Lancez `npm run build:editions` pour générer les pages, les archives et les liens vers l’édition la plus récente de chaque format. Les anciennes éditions restent accessibles après les mises à jour du flux Instagram.

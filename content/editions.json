@@ -1,0 +1,212 @@
+{
+  "editions": [
+    {
+      "slug": "novembre-2026",
+      "format": "month",
+      "period": "Novembre 2026",
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "title": "Le Congo se raconte",
+      "description": "Un portrait de la diaspora en ouverture, puis quatre regards sur la danse, la photographie, la peinture et l’histoire du Congo.",
+      "cover": {
+        "path": "assets/editorial/miss-congo-france.webp",
+        "alt": "Visuel du portrait Miss Congo France dans la série It’s 242",
+        "credit": "Visuel de la série It’s 242."
+      },
+      "sections": [
+        {
+          "theme": "Diaspora",
+          "title": "Miss Congo France, un portrait de la diaspora",
+          "paragraphs": [
+            "Le 23 novembre, le compte Miss Congo France a présenté sa candidate n° 3 dans une publication reprise dans le flux d’Urban Culture 242. Pour prolonger cette présentation, on retrouve le portrait que notre série It’s 242 a consacré à Miss Congo France.",
+            "La publication présente une candidate. Le portrait permet d’élargir le regard à l’initiative elle-même et à la place qu’elle donne à la culture congolaise en France."
+          ],
+          "links": [
+            {
+              "label": "Voir la publication Instagram",
+              "url": "https://www.instagram.com/misscongofrance/p/DgF460AkfG6/"
+            },
+            {
+              "label": "Voir le portrait It’s 242",
+              "url": "https://www.youtube.com/watch?v=lQXwTckgv20"
+            }
+          ]
+        },
+        {
+          "theme": "Danse",
+          "title": "Wade Layonn en mouvement",
+          "paragraphs": [
+            "Dans les archives d’It’s 242, Wade Layonn représente l’afro dance. Le portrait invite à regarder le mouvement de près, à suivre les appuis et les changements de rythme pour voir comment la danse répond à la musique."
+          ],
+          "links": [
+            {
+              "label": "Revoir le portrait de Wade Layonn",
+              "url": "https://www.youtube.com/watch?v=dGxNxGxPDBI"
+            }
+          ]
+        },
+        {
+          "theme": "Photographie",
+          "title": "La Sape dans l’objectif de Baudouin Mouanda",
+          "paragraphs": [
+            "Pour sa série Sape : Rêve aller et retour, le photographe congolais Baudouin Mouanda a travaillé avec des sapeurs du Grand Paris. Chacun affirme son style par la coupe, la couleur ou les accessoires. La série prolonge notre regard sur la diaspora en donnant à voir comment une pratique culturelle congolaise s’exprime en France."
+          ],
+          "links": [
+            {
+              "label": "Voir la série chez Regards du Grand Paris",
+              "url": "https://regardsdugrandparis.fr/artiste/baudouin-mouanda/"
+            }
+          ]
+        },
+        {
+          "theme": "Peinture",
+          "title": "Les générations de l’École de Poto-Poto",
+          "paragraphs": [
+            "À Brazzaville, l’École de peinture de Poto-Poto existe depuis 1951. Une exposition organisée par l’UNESCO en mars 2023 a réuni des œuvres d’artistes de plusieurs générations formés à l’école. Les images de l’exposition permettent de voir côte à côte différents styles issus d’un même lieu de formation."
+          ],
+          "links": [
+            {
+              "label": "Voir les images de l’exposition chez l’UNESCO",
+              "url": "https://www.unesco.org/fr/articles/exposition-de-peintures-organisee-par-lunesco-brazzaville"
+            }
+          ]
+        },
+        {
+          "theme": "Histoire",
+          "title": "Mbé, les anciennes capitales du royaume téké",
+          "paragraphs": [
+            "Dans le département du Pool, le domaine royal de Mbé rassemble des lieux liés à l’histoire du royaume téké. Selon le dossier présenté à l’UNESCO, la capitale changeait de lieu à la mort du Makoko, le roi. Plusieurs anciens sites de la capitale sont ensuite devenus des forêts sacrées. Ce déplacement donne une clé pour lire le paysage et comprendre pourquoi la mémoire du royaume se répartit entre plusieurs lieux."
+          ],
+          "links": [
+            {
+              "label": "Lire le dossier du domaine royal de Mbé",
+              "url": "https://whc.unesco.org/fr/listesindicatives/5374/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "semaine-du-23-novembre-2026",
+      "format": "week",
+      "period": "Du 23 au 29 novembre 2026",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "title": "Les sorties de la semaine",
+      "description": "Une sélection des clips et projets relayés par Urban Culture 242 sur Instagram, avec deux annonces à suivre.",
+      "cover": {
+        "path": "assets/editorial/keman-countach.webp",
+        "alt": "Image du Reel consacré à « Countach » de Keman",
+        "credit": "Image du Reel de « Countach », relayé par Urban Culture 242."
+      },
+      "sections": [
+        {
+          "theme": "Clip · Pointe-Noire",
+          "title": "Scarysama, « Bala Bala »",
+          "date": "2026-11-27",
+          "paragraphs": [
+            "Scarysama met en images un titre de son projet Chaud La Bas."
+          ],
+          "links": [
+            {
+              "label": "Lire le sujet et voir le clip",
+              "url": "articles/scarysama-bala-bala.html"
+            },
+            {
+              "label": "Voir le Reel",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgQYYJRovVn/"
+            }
+          ]
+        },
+        {
+          "theme": "Clip",
+          "title": "Keman, « Countach »",
+          "date": "2026-11-27",
+          "paragraphs": [
+            "Keman met en images un titre de son projet Plus jamais P0vre."
+          ],
+          "links": [
+            {
+              "label": "Voir le Reel",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgQXi-JI4sH/"
+            }
+          ]
+        },
+        {
+          "theme": "Projet",
+          "title": "The Son of God, « All Eyes on Jah »",
+          "date": "2026-11-27",
+          "paragraphs": [
+            "Le projet s’accompagne de cinq visualizers, pour « Broken », « Loco », « Jah », « Dest » et « 777 »."
+          ],
+          "links": [
+            {
+              "label": "Voir le Reel",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgQWcISIUP3/"
+            }
+          ]
+        },
+        {
+          "theme": "Clip",
+          "title": "Hardy S 2.0, « Baloula »",
+          "date": "2026-11-25",
+          "paragraphs": [
+            "Hardy S 2.0 met « Baloula » en images. Un extrait du clip est à retrouver dans le Reel."
+          ],
+          "links": [
+            {
+              "label": "Voir le Reel",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgKdrl0o6A8/"
+            }
+          ]
+        },
+        {
+          "theme": "Clip · Brazzaville",
+          "title": "Sharone et Dolhoua, « Éviter »",
+          "date": "2026-11-25",
+          "paragraphs": [
+            "Les deux artistes se retrouvent dans un clip publié sur la chaîne de Sharone."
+          ],
+          "links": [
+            {
+              "label": "Lire le sujet et voir le clip",
+              "url": "articles/sharone-dolhoua-eviter.html"
+            },
+            {
+              "label": "Voir le Reel",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgKdC1Vopq7/"
+            }
+          ]
+        },
+        {
+          "theme": "Annonce",
+          "title": "Tity Lux annonce « Sincère »",
+          "date": "2026-11-23",
+          "paragraphs": [
+            "Le Reel revient sur l’annonce de « Sincère » par Tity Lux."
+          ],
+          "links": [
+            {
+              "label": "Voir l’annonce",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgFbZfpIGol/"
+            }
+          ]
+        },
+        {
+          "theme": "Annonce",
+          "title": "K2S annonce un nouveau clip",
+          "date": "2026-11-23",
+          "paragraphs": [
+            "Un aperçu du clip annoncé par K2S est disponible dans la publication relayée."
+          ],
+          "links": [
+            {
+              "label": "Voir l’annonce",
+              "url": "https://www.instagram.com/urban_culture_242/reel/DgFcXpwocy-/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

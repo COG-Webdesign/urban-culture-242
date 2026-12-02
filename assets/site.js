@@ -290,6 +290,7 @@ const hero = document.querySelector(".hero");
 const navLinks = [...menuPanel.querySelectorAll(".site-nav a")];
 const views = [...document.querySelectorAll("[data-view]")];
 const anchors = {
+  "rendez-vous": "accueil",
   "a-lire": "accueil",
   projet: "accueil",
   selection: "accueil",

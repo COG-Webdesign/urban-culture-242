@@ -81,7 +81,7 @@ jobs:
         if: steps.mode.outputs.deploy == 'true'
         run: |
           mkdir -p _site
-          cp -R index.html articles assets _site/
+          cp -R index.html articles assets rendez-vous _site/
 
       - uses: actions/upload-pages-artifact@v4
         if: steps.mode.outputs.deploy == 'true'
