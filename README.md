@@ -1,5 +1,5 @@
 # Publication d’Urban Culture 242
 
-Le site est servi par GitHub Pages depuis https://cog-webdesign.github.io/urban-culture-242/.
+https://cog-webdesign.github.io/urban-culture-242/
 
-Le workflow `Publier Urban Culture 242` relit le profil Instagram public toutes les trois heures et publie le flux avec ses images. Le workflow peut aussi être lancé manuellement depuis Actions. Si Instagram ne fournit pas un flux exploitable, le site garde le dernier déploiement réussi. Les modifications de `main` publient les fichiers du site avec le flux déjà enregistré.
+Le workflow GitHub Pages publie chaque modification de `main`. La synchronisation Instagram s’exécute depuis l’environnement local de l’équipe, qui envoie les nouvelles données et leurs images à ce dépôt. Si Instagram ne fournit pas un flux exploitable, le site garde le dernier flux publié.
