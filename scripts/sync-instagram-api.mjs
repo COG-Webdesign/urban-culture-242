@@ -6,6 +6,7 @@ const manifest = new URL("feed.json", directory);
 const accountName = "urban_culture_242";
 const graph = "https://graph.instagram.com/v27.0/";
 const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
+const apifyToken = process.env.APIFY_TOKEN?.trim();
 const limit = 12;
 
 async function graphRequest(path, fields) {
@@ -19,6 +20,53 @@ async function graphRequest(path, fields) {
     throw new Error(`Requête Meta refusée (HTTP ${response.status}${Number.isInteger(code) ? ", code " + code : ""}).`);
   }
   return result;
+}
+
+async function metaMedia() {
+  const identity = await graphRequest("me", "user_id,username");
+  const account = identity.data?.[0] ?? identity;
+  const accountId = String(account.user_id ?? account.id);
+  if (account.username?.toLowerCase() !== accountName || !/^\d+$/.test(accountId)) {
+    throw new Error("Le jeton Meta ne correspond pas au compte @urban_culture_242.");
+  }
+
+  const media = await graphRequest(accountId + "/media",
+    "caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp");
+  if (!Array.isArray(media.data)) throw new Error("La liste des publications Meta est absente.");
+  return media.data;
+
+}
+
+async function apifyMedia() {
+  const url = new URL("https://api.apify.com/v2/acts/apify~instagram-post-scraper/run-sync-get-dataset-items");
+  url.searchParams.set("maxTotalChargeUsd", "0.02");
+  url.searchParams.set("timeout", "90");
+  const resultsLimit = 10;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + apifyToken,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ username: [accountName], resultsLimit, skipPinnedPosts: true }),
+    signal: AbortSignal.timeout(105000),
+    redirect: "error",
+  });
+  if (!response.ok) throw new Error(`Requête Apify refusée (HTTP ${response.status}).`);
+  const result = await response.json().catch(() => null);
+  if (!Array.isArray(result)) throw new Error("La liste des publications Apify est absente.");
+
+  return result.filter(item => typeof item?.ownerUsername === "string" &&
+    item.ownerUsername.toLowerCase() === accountName
+  ).slice(0, resultsLimit).map(item => ({
+    permalink: item.url,
+    timestamp: item.timestamp,
+    caption: item.caption,
+    media_type: item.type === "Video" || item.productType === "clips" ? "VIDEO" : "IMAGE",
+    media_product_type: item.productType === "clips" ? "REELS" : undefined,
+    media_url: item.displayUrl,
+    thumbnail_url: item.displayUrl,
+  }));
 }
 
 function readMedia(item) {
@@ -55,37 +103,29 @@ async function coverFor(post, old) {
 
   const image = typeof post.image === "string" && URL.canParse(post.image) ? new URL(post.image) : null;
   if (image?.protocol !== "https:" || !/(^|\.)(cdninstagram\.com|fbcdn\.net)$/i.test(image.hostname)) {
-    throw new Error("Visuel Meta absent.");
+    throw new Error("Visuel absent.");
   }
   const response = await fetch(image, { signal: AbortSignal.timeout(15000), redirect: "error" });
   if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) {
-    throw new Error("Visuel Meta inaccessible.");
+    throw new Error("Visuel inaccessible.");
   }
   const { data, info } = await sharp(Buffer.from(await response.arrayBuffer())).rotate()
     .resize({ width: 1440, height: 1500, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 84 }).toBuffer({ resolveWithObject: true });
-  if (Math.min(info.width, info.height) < 240) throw new Error("Visuel Meta trop petit.");
+  if (Math.min(info.width, info.height) < 240) throw new Error("Visuel trop petit.");
   return { width: info.width, height: info.height, people: false, data, filename };
 }
 
 async function update() {
-  if (!token) throw new Error("Le secret INSTAGRAM_ACCESS_TOKEN est requis pour la lecture du compte Meta.");
+  if (!apifyToken && !token) throw new Error("Le secret APIFY_TOKEN ou INSTAGRAM_ACCESS_TOKEN est requis.");
   const original = JSON.parse(await readFile(manifest, "utf8"));
   const previous = new Map(original.map(post => [post.id, post]));
-  const identity = await graphRequest("me", "user_id,username");
-  const account = identity.data?.[0] ?? identity;
-  const accountId = String(account.user_id ?? account.id);
-  if (account.username?.toLowerCase() !== accountName || !/^\d+$/.test(accountId)) {
-    throw new Error("Le jeton Meta ne correspond pas au compte @urban_culture_242.");
-  }
-
-  const media = await graphRequest(accountId + "/media",
-    "caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp");
-  if (!Array.isArray(media.data)) throw new Error("La liste des publications Meta est absente.");
+  const provider = apifyToken ? "Apify" : "Meta";
+  const media = apifyToken ? await apifyMedia() : await metaMedia();
 
   const posts = [];
   const covers = [];
-  for (const item of media.data) {
+  for (const item of media) {
     if (posts.length >= limit) break;
     if (!item) continue;
     const post = readMedia(item);
@@ -96,11 +136,11 @@ async function update() {
       posts.push({ id, kind, url, title, date, width, height, photo, people });
       if (data) covers.push({ id, data, filename });
     } catch {
-      console.warn("Visuel Meta indisponible pour " + post.id + ".");
+      console.warn("Visuel indisponible pour " + post.id + ".");
     }
   }
 
-  if (posts.length < 5) throw new Error("Meta a fourni moins de cinq publications avec visuel.");
+  if (posts.length < 5) throw new Error(provider + " a fourni moins de cinq publications avec visuel.");
   const ids = new Set(posts.map(post => post.id));
   const fallback = posts.length < limit ? original.filter(post => !ids.has(post.id)) : [];
   const next = [...posts, ...fallback].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
@@ -114,7 +154,7 @@ async function update() {
     await writeFile(pending, JSON.stringify(next, null, 2) + "\n");
     await rename(pending, manifest);
   }
-  console.log(posts.length + " publications Instagram vérifiées via Meta.");
+  console.log(posts.length + " publications Instagram vérifiées via " + provider + ".");
 }
 
 try {

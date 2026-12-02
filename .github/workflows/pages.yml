@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       sync_instagram:
-        description: Actualiser les publications via l’API officielle Meta
+        description: Actualiser les publications Instagram
         type: boolean
         default: false
 
@@ -30,12 +30,13 @@ jobs:
       - name: Déterminer le mode de publication
         id: mode
         env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           SYNC_REQUESTED: ${{ github.event_name == 'schedule' || inputs.sync_instagram }}
         run: |
           if [ "$SYNC_REQUESTED" = true ]; then
-            if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
-              echo 'Secret INSTAGRAM_ACCESS_TOKEN absent.'
+            if [ -z "$APIFY_TOKEN" ] && [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
+              echo 'Secrets APIFY_TOKEN et INSTAGRAM_ACCESS_TOKEN absents.'
               if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
               exit 0
             fi
@@ -62,6 +63,7 @@ jobs:
       - name: Actualiser le flux Instagram
         if: steps.mode.outputs.sync == 'true'
         env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: node scripts/sync-instagram-api.mjs
 

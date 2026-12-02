@@ -6,7 +6,9 @@ Le workflow GitHub Pages publie chaque modification de `main`. La synchronisatio
 
 ## Synchronisation sans ordinateur local
 
-Le workflow lit le compte professionnel `@urban_culture_242` toutes les trois heures avec [Instagram API with Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/). Il conserve le dernier flux valide lorsque Meta renvoie une erreur.
+Le workflow sélectionne Apify si le secret `APIFY_TOKEN` est configuré. Il demande au [collecteur Instagram d’Apify](https://apify.com/apify/instagram-post-scraper) au plus dix publications du profil public, avec une limite de 0,02 USD par exécution. Le flux peut conserver les deux publications précédentes nécessaires pour rester à douze entrées. Pour tester, lancez le workflow avec l’option d’actualisation Instagram activée.
+
+En l’absence de clé Apify, le workflow peut lire le compte professionnel `@urban_culture_242` toutes les trois heures avec [Instagram API with Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/). Il conserve le dernier flux valide lorsque le service renvoie une erreur.
 
 1. Dans le tableau de bord de l’application Meta, sous **Instagram → API setup with Instagram Login**, générez un jeton longue durée pour ce compte avec `instagram_business_basic`.
 2. Dans **Settings → Secrets and variables → Actions** de ce dépôt, enregistrez le jeton sous `INSTAGRAM_ACCESS_TOKEN`.
