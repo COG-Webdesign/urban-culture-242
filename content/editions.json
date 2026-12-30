@@ -125,6 +125,7 @@
           "links": [
             {
               "label": "Lire le sujet et voir le clip",
+              "optional": true,
               "url": "articles/scarysama-bala-bala.html"
             },
             {
@@ -185,6 +186,7 @@
           "links": [
             {
               "label": "Lire le sujet et voir le clip",
+              "optional": true,
               "url": "articles/sharone-dolhoua-eviter.html"
             },
             {

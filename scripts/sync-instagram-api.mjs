@@ -1,5 +1,6 @@
 import { access, readFile, rename, writeFile } from "node:fs/promises";
-import sharp from "sharp";
+import { validateFeed } from "./render-instagram.mjs";
+import { postTitle } from "./instagram-title.mjs";
 
 const directory = new URL("../assets/instagram/", import.meta.url);
 const manifest = new URL("feed.json", directory);
@@ -31,10 +32,9 @@ async function metaMedia() {
   }
 
   const media = await graphRequest(accountId + "/media",
-    "caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp");
+    "username,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp");
   if (!Array.isArray(media.data)) throw new Error("La liste des publications Meta est absente.");
-  return media.data;
-
+  return media.data.filter(item => item?.username?.toLowerCase() === accountName);
 }
 
 async function apifyMedia() {
@@ -80,9 +80,7 @@ function readMedia(item) {
   const [, linkKind, id] = match;
   const kind = item.media_product_type === "REELS" ? "reel" : linkKind;
   const caption = typeof item.caption === "string" ? item.caption : "";
-  const quoted = caption.match(/[“«]([^”»]{1,100})[”»]/u)?.[1]?.trim();
-  const firstLine = caption.split("\n").find(line => line.trim() && !line.includes("📍"))?.trim();
-  const title = quoted || firstLine?.split(/\s+/u).slice(0, 10).join(" ").slice(0, 100) || "Instagram · " + id;
+  const title = postTitle(caption, id);
 
   return {
     id,
@@ -109,6 +107,7 @@ async function coverFor(post, old) {
   if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) {
     throw new Error("Visuel inaccessible.");
   }
+  const { default: sharp } = await import("sharp");
   const { data, info } = await sharp(Buffer.from(await response.arrayBuffer())).rotate()
     .resize({ width: 1440, height: 1500, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 84 }).toBuffer({ resolveWithObject: true });
@@ -144,6 +143,7 @@ async function update() {
   const ids = new Set(posts.map(post => post.id));
   const fallback = posts.length < limit ? original.filter(post => !ids.has(post.id)) : [];
   const next = [...posts, ...fallback].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
+  validateFeed(next);
   const publishedIds = new Set(next.map(post => post.id));
   for (const { id, data, filename } of covers) {
     if (publishedIds.has(id)) await writeFile(filename, data);

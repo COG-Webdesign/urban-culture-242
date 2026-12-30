@@ -97,6 +97,24 @@
 }
 
 .publication-video-dialog.drawer { inset: 0; width: min(100% - 26px, 815px); margin: auto; }
+.publication-video-dialog .drawer-header {
+  position: sticky;
+  top: -1px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: start;
+  background: var(--panel);
+}
+.publication-video-dialog h2 {
+  min-width: 0;
+  max-height: 26dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: clamp(24px, 6vw, 36px);
+  line-height: 1.05;
+}
+.publication-video-dialog .close { width: 44px; height: 44px; }
 .publication-video-frame { background: var(--ink); }
 .publication-video-frame iframe { display: block; width: 100%; min-height: 200px; height: auto; aspect-ratio: 16 / 9; border: 0; }
 .publication-video-source { min-height: 44px; margin-top: 6px; }

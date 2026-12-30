@@ -51,7 +51,7 @@ jobs:
           persist-credentials: ${{ steps.mode.outputs.sync == 'true' }}
 
       - uses: actions/setup-node@v6
-        if: steps.mode.outputs.sync == 'true'
+        if: steps.mode.outputs.deploy == 'true'
         with:
           node-version: '22'
           cache: npm
@@ -67,10 +67,14 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: node scripts/sync-instagram-api.mjs
 
+      - name: Générer et contrôler les articles et éditions
+        if: steps.mode.outputs.deploy == 'true'
+        run: npm run build && npm test
+
       - name: Enregistrer le dernier flux valide
         if: steps.mode.outputs.sync == 'true'
         run: |
-          git add -- assets/instagram/
+          git add -- assets/instagram/ index.html articles/ rendez-vous/
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

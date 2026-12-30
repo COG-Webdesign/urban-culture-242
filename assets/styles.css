@@ -98,7 +98,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; scrollbar-gutter: stable; }
+html { scroll-padding-top: 90px; scrollbar-gutter: stable; }
+html:not(.scroll-sequences-ready) { scroll-behavior: smooth; }
 body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--body); }
 body:has(dialog[open]) { overflow: hidden; }
 button, input { font: inherit; }
@@ -260,6 +261,7 @@ h2 { font: 800 clamp(62px, 8vw, 126px)/.84 var(--display); letter-spacing: -.018
 .track-button:focus-visible { outline-offset: -3px; }
 .track-number, .track-time { color: var(--muted); }
 .track-copy { display: grid; gap: 3px; }
+.track-action { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .track-title { font-size: clamp(16px, 1.85vw, 25px); font-weight: 710; line-height: 1.1; }
 .track-genre { color: var(--muted); font-size: 13px; }
 .track-play {
@@ -744,6 +746,8 @@ h2 { font: 800 clamp(62px, 8vw, 126px)/.84 var(--display); letter-spacing: -.018
 .player-toggle { background: var(--signal); color: var(--ink); }
 .volume { width: 60px; }
 .player-status:not(:empty) { margin-top: 10px; color: var(--paper); font-size: 13px; }
+.track-status:not(:empty) { color: var(--signal); margin: 0 0 12px; }
+.mini-player [role="status"]:not(:empty) { max-width: 40vw; font-size: 12px; }
 .queue { margin-top: 16px; }
 .queue .track-button { min-height: 62px; grid-template-columns: 16px 37px minmax(0, 1fr) 29px; gap: 9px; padding: 6px 2px; }
 .queue .cover { width: 37px; }
@@ -953,6 +957,7 @@ body:has(#player-panel[open]) .mini-player { visibility: hidden; }
   .scroll-sequences-ready .gallery-card-wide { --card-width: 82vw; }
 }
 @media (max-width: 355px) {
+  .site-header .header-signature { display: none; }
   .brand-wordmark { font-size: 18px; }
   .site-header { gap: 7px; padding-left: 9px; }
   .header-actions { gap: 2px; }
@@ -961,6 +966,12 @@ body:has(#player-panel[open]) .mini-player { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
+  html:not(.scroll-sequences-ready) { scroll-behavior: auto; }
   .hero-image { transform: none; }
 }
+/* Keep direct links and reading available if the navigation script fails. */
+html:not(.scroll-sequences-ready) [data-view][hidden] { display: block !important; }
+html:not(.scroll-sequences-ready) :is(.header-menu, .demo-player-link, .music-filter, #music-tracks, .contact-card, .contact-copy-hint) { display: none; }
+.scroll-sequences-ready .navigation-fallback { display: none; }
+.navigation-fallback { padding-block: 96px 24px; display: flex; flex-wrap: wrap; gap: 14px; }
+.navigation-fallback a { text-decoration: underline; }

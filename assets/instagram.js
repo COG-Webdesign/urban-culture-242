@@ -1,15 +1,21 @@
 "use strict";
 
-if (location.protocol !== "file:") {
+{
   const profile = "https://www.instagram.com";
   const feedUrl = new URL("./instagram/feed.json", document.currentScript.src);
   const latest = document.querySelector("[data-instagram-latest]");
   const latestList = latest.querySelector("ul");
-  let lastFeed;
+  const feedStatus = document.querySelector(".instagram-feed-status");
+  const fallbackImage = new URL("./brand/multicolore.svg", document.currentScript.src).href;
+  const snapshot = document.querySelector("#instagram-snapshot");
+  let lastFeed = "";
+  let latestDate = "";
+  let refreshing = false;
 
   function isPost(post) {
     if (!post || !/^[\w-]+$/.test(post.id) || !["p", "reel"].includes(post.kind) ||
-      typeof post.title !== "string" || !Number.isFinite(post.width) || !Number.isFinite(post.height) ||
+      typeof post.title !== "string" || !post.title.trim() || !Number.isFinite(Date.parse(post.date)) ||
+      !Number.isFinite(post.width) || !Number.isFinite(post.height) ||
       post.width <= 0 || post.height <= 0 || typeof post.url !== "string") return false;
     return post.url.startsWith(profile + "/") && post.url.endsWith("/" + post.kind + "/" + post.id + "/");
   }
@@ -41,15 +47,32 @@ if (location.protocol !== "file:") {
 
   function applyFeed(posts) {
     const roles = mediaRoles(posts);
+    for (const link of document.querySelectorAll(".instagram-reel-link")) {
+      link.closest("li").hidden = !roles[link.dataset.instagramLink];
+    }
     for (const element of document.querySelectorAll("[data-instagram-image], [data-instagram-background]")) {
       const post = roles[element.dataset.instagramImage || element.dataset.instagramBackground];
       if (!post) continue;
       const src = new URL(post.id + ".webp", feedUrl).href;
       if (element instanceof HTMLImageElement) {
+        element.onerror = () => {
+          element.onerror = null;
+          element.src = fallbackImage;
+          element.alt = "Visuel indisponible · " + post.title;
+        };
+        element.alt = element.hasAttribute("data-instagram-alt") ? "Publication Instagram · " + post.title : "";
         if (element.src !== src) element.src = src;
-        if (element.hasAttribute("data-instagram-alt")) element.alt = "Publication Instagram · " + post.title;
+        else if (element.complete && !element.naturalWidth) element.onerror();
       } else {
-        element.style.setProperty("--instagram-image", 'url("' + src + '")');
+        const poster = new Image();
+        element.dataset.poster = src;
+        poster.onload = () => {
+          if (element.dataset.poster === src) element.style.setProperty("--instagram-image", 'url("' + src + '")');
+        };
+        poster.onerror = () => {
+          if (element.dataset.poster === src) element.style.removeProperty("--instagram-image");
+        };
+        poster.src = src;
       }
     }
 
@@ -88,28 +111,49 @@ if (location.protocol !== "file:") {
     latest.hidden = otherPosts.length === 0;
   }
 
+  function display(raw) {
+    if (raw === lastFeed) return;
+    const entries = JSON.parse(raw);
+    if (!Array.isArray(entries)) throw new Error("Flux invalide");
+    const posts = [...new Map(entries.filter(isPost).map(post => [post.id, post])).values()];
+    if (posts.length < 5) throw new Error("Flux incomplet");
+    applyFeed(posts);
+    latestDate = new Date(posts[0].date).toLocaleDateString("fr-FR", {
+      dateStyle: "long", timeZone: "Africa/Brazzaville",
+    });
+    lastFeed = raw;
+  }
+
+  function describeFeed(offline) {
+    const date = latestDate ? "Dernière publication du " + latestDate : "Sélection d’archives";
+    feedStatus.textContent = offline ? "Actualisation indisponible · " + date : date;
+  }
+
   async function refreshFeed() {
+    if (refreshing) return;
+    refreshing = true;
     try {
-      const response = await fetch(feedUrl, { cache: "no-cache" });
-      if (!response.ok) return;
-      const raw = await response.text();
-      if (raw === lastFeed) return;
-      const entries = JSON.parse(raw);
-      if (!Array.isArray(entries)) return;
-      const posts = entries.filter(isPost);
-      if (posts.length < 5) return;
-      applyFeed(posts);
-      lastFeed = raw;
+      const response = await fetch(feedUrl, { cache: "no-cache", signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error("Flux indisponible");
+      display(await response.text());
+      describeFeed(false);
     } catch {
-      // The bundled covers remain available if the feed cannot be loaded.
+      describeFeed(true);
+    } finally {
+      refreshing = false;
     }
   }
 
-  refreshFeed();
-  window.setInterval(() => {
-    if (!document.hidden) refreshFeed();
-  }, 5 * 60_000);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refreshFeed();
-  });
+  try {
+    display(snapshot.textContent);
+    describeFeed(false);
+  } catch {
+    describeFeed(true);
+  }
+  if (location.protocol !== "file:") {
+    refreshFeed();
+    const refreshVisible = () => { if (!document.hidden) refreshFeed(); };
+    window.setInterval(refreshVisible, 5 * 60_000);
+    document.addEventListener("visibilitychange", refreshVisible);
+  }
 }

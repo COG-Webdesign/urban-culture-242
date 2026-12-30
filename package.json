@@ -2,7 +2,10 @@
   "name": "urban-culture-242-publication",
   "private": true,
   "scripts": {
-    "build:editions": "node scripts/build-editions.mjs"
+    "build:editions": "node scripts/build-editions.mjs",
+    "build": "node scripts/build.mjs",
+    "build:articles": "node scripts/build-articles.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "sharp": "0.35.6"

@@ -7,10 +7,8 @@ if (location.protocol !== "file:") {
   const source = dialog.querySelector(".publication-video-source");
   const sourceLabel = source.querySelector("[data-video-source-label]");
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-publication-video], [data-instagram-video]");
-    if (!link || event.defaultPrevented || event.button || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
-
+  const selector = "a[data-publication-video], a[data-instagram-video]";
+  function openVideo(link, event) {
     const url = new URL(link.href);
     const instagram = url.origin === "https://www.instagram.com";
     const videoTitle = instagram ? link.dataset.instagramVideo : link.dataset.publicationVideo;
@@ -30,7 +28,10 @@ if (location.protocol !== "file:") {
       }
     }
     if (!embed || !videoTitle) return;
-    event.preventDefault();
+    if (event) {
+      event.preventDefault();
+      history.pushState({ video: link.href, end: link.dataset.youtubeEnd }, "", location.href);
+    }
 
     const frame = document.createElement("iframe");
     frame.src = embed;
@@ -45,8 +46,28 @@ if (location.protocol !== "file:") {
     videoFrame.replaceChildren(frame);
     document.querySelector("#audio")?.pause();
     dialog.showModal();
+    dialog.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest(selector);
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+    openVideo(link, event);
   });
 
+  window.addEventListener("popstate", ({ state }) => {
+    if (!state?.video) {
+      dialog.close();
+      return;
+    }
+    const link = [...document.querySelectorAll(selector)].find(item =>
+      item.href === state.video && item.dataset.youtubeEnd === state.end);
+    if (link && !dialog.open) openVideo(link);
+  });
   dialog.querySelector("[data-publication-close]").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => videoFrame.replaceChildren());
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    videoFrame.replaceChildren();
+    if (history.state?.video) history.back();
+  });
 }

@@ -1,0 +1,198 @@
+{
+  "featured": "l2b-arme-drogue",
+  "homeSpotlights": [
+    "fann-attiki-cave-72",
+    "geant-dynastie-bokoko-drill"
+  ],
+  "author": "Rédaction Urban Culture 242",
+  "articles": [
+    {
+      "slug": "l2b-arme-drogue",
+      "category": "Sorties musicales",
+      "format": "Clip relayé",
+      "brand": "multicolore",
+      "title": "L2B, « Arme Drogue »",
+      "description": "Le trio de Champigny-sur-Marne met en images son morceau « Arme Drogue ».",
+      "date": "2026-11-23",
+      "dateLabel": "Relayé le",
+      "place": "France",
+      "cover": "assets/instagram/DgFdwVmoGNa.webp",
+      "coverAlt": "Gros plan tiré du Reel consacré au clip Arme Drogue",
+      "credit": "Image du clip de L2B reprise dans le Reel d’Urban Culture 242.",
+      "video": {
+        "provider": "instagram",
+        "url": "https://www.instagram.com/urban_culture_242/reel/DgFdwVmoGNa/",
+        "label": "Voir le Reel"
+      },
+      "paragraphs": [
+        "Le 23 novembre 2026, Urban Culture 242 a relayé le clip « Arme Drogue » de L2B sur Instagram. La publication présente un extrait et renvoie vers le lien de l’artiste pour la sortie.",
+        "Le groupe réunit IDS, KLN et D2, trois amis de Champigny-sur-Marne. Ce relais fait partie du suivi des sorties musicales du média en France."
+      ],
+      "sources": [
+        {
+          "label": "Publication Instagram d’Urban Culture 242",
+          "url": "https://www.instagram.com/urban_culture_242/reel/DgFdwVmoGNa/"
+        },
+        {
+          "label": "Biographie de L2B chez Arachnée Productions",
+          "url": "https://www.arachnee-productions.com/artiste-arachnee-productions/l2b/"
+        }
+      ]
+    },
+    {
+      "slug": "scarysama-bala-bala",
+      "category": "Sorties musicales",
+      "format": "Clip relayé",
+      "brand": "violet",
+      "title": "Scarysama, « Bala Bala »",
+      "description": "Un clip de Scarysama tiré de son projet Chaud La Bas, repéré à Pointe-Noire.",
+      "date": "2026-11-27",
+      "dateLabel": "Relayé le",
+      "place": "Pointe-Noire",
+      "cover": "https://i.ytimg.com/vi/5BdwL-miXRA/maxresdefault.jpg",
+      "coverAlt": "Scarysama au premier plan sur la couverture du clip Bala Bala",
+      "credit": "Visuel du clip. Chaîne YouTube de Scarysama.",
+      "video": {
+        "provider": "youtube",
+        "url": "https://www.youtube.com/watch?v=5BdwL-miXRA",
+        "label": "Voir le clip"
+      },
+      "paragraphs": [
+        "Scarysama met en images « Bala Bala », un titre extrait de son projet Chaud La Bas. Urban Culture 242 a relayé le clip dans ses sorties de Pointe-Noire le 27 novembre.",
+        "L’extrait relayé sur Instagram accompagne le clip complet, publié sur la chaîne YouTube de l’artiste."
+      ],
+      "sources": [
+        {
+          "label": "Clip sur la chaîne de Scarysama",
+          "url": "https://www.youtube.com/watch?v=5BdwL-miXRA"
+        },
+        {
+          "label": "Publication Instagram d’Urban Culture 242",
+          "url": "https://www.instagram.com/urban_culture_242/reel/DgQYYJRovVn/"
+        }
+      ]
+    },
+    {
+      "slug": "sharone-dolhoua-eviter",
+      "category": "Sorties musicales",
+      "format": "Clip relayé",
+      "brand": "violet",
+      "title": "Sharone et Dolhoua, « Éviter »",
+      "description": "Les deux artistes se retrouvent dans un clip relayé par Urban Culture 242 à Brazzaville.",
+      "date": "2026-11-25",
+      "dateLabel": "Relayé le",
+      "place": "Brazzaville",
+      "cover": "https://i.ytimg.com/vi/KssHTuTvbXM/maxresdefault.jpg",
+      "coverAlt": "Visuel officiel du clip Éviter de Sharone et Dolhoua",
+      "credit": "Visuel du clip. Chaîne YouTube de Sharone.",
+      "video": {
+        "provider": "youtube",
+        "url": "https://www.youtube.com/watch?v=KssHTuTvbXM",
+        "label": "Voir le clip"
+      },
+      "paragraphs": [
+        "Sharone et Dolhoua signent ensemble « Éviter ». Le clip est disponible sur la chaîne de Sharone. Urban Culture 242 l’a relayé le 25 novembre, dans les sorties de Brazzaville.",
+        "La publication Instagram présente un extrait de la collaboration. Le lecteur ci-dessus ouvre le clip complet."
+      ],
+      "sources": [
+        {
+          "label": "Clip sur la chaîne de Sharone",
+          "url": "https://www.youtube.com/watch?v=KssHTuTvbXM"
+        },
+        {
+          "label": "Publication Instagram d’Urban Culture 242",
+          "url": "https://www.instagram.com/urban_culture_242/reel/DgKdC1Vopq7/"
+        }
+      ]
+    },
+    {
+      "slug": "fann-attiki-cave-72",
+      "category": "It’s 242",
+      "format": "Portrait de la série",
+      "homeLabel": "Portrait · It’s 242",
+      "brand": "turquoise",
+      "title": "Fann Attiki et « Cave 72 »",
+      "description": "Le prix Voix d’Afriques 2021 a distingué le premier roman de l’écrivain congolais.",
+      "date": "2026-11-30",
+      "dateLabel": "Notice publiée le",
+      "place": "Littérature",
+      "cover": "assets/editorial/fann-attiki.webp",
+      "coverAlt": "Portrait de Fann Attiki dans la série It’s 242",
+      "credit": "Visuel de la série It’s 242. Mise en page de COG Webdesign.",
+      "video": {
+        "provider": "youtube",
+        "url": "https://www.youtube.com/watch?v=MF9C8LHnCMM",
+        "label": "Voir le portrait"
+      },
+      "paragraphs": [
+        "Paru chez JC Lattès le 1er septembre 2021, « Cave 72 » est le premier roman de Fann Attiki. Il a reçu le prix Voix d’Afriques 2021, dont c’était la deuxième édition.",
+        "Au cœur du roman se trouve un bar où trois amis se retrouvent pour parler de leur quotidien. Leur refuge change de sens lorsqu’un complot politique les place dans le viseur du pouvoir.",
+        "La série It’s 242 consacre un portrait à l’auteur. Le podcast de l’éditeur revient également sur son parcours du slam au roman."
+      ],
+      "sources": [
+        {
+          "label": "Portrait It’s 242",
+          "url": "https://www.youtube.com/watch?v=MF9C8LHnCMM"
+        },
+        {
+          "label": "Cave 72 chez JC Lattès",
+          "url": "https://www.editions-jclattes.fr/livre/cave-72-9782709669412/"
+        },
+        {
+          "label": "Fann Attiki dans le podcast de JC Lattès",
+          "url": "https://www.editions-jclattes.fr/podcasts/fann-attiki/"
+        },
+        {
+          "label": "Visuels de la série chez COG Webdesign",
+          "url": "https://cogwebdesign.tech/projet/its242-portraits-culturels"
+        }
+      ]
+    },
+    {
+      "slug": "geant-dynastie-bokoko-drill",
+      "category": "Urban Culture Speaks",
+      "format": "Entretien Urban Culture 242",
+      "homeLabel": "Entretien · Urban Culture Speaks",
+      "brand": "bleu",
+      "title": "« Bokoko Drill » avec Géant Dynastie",
+      "description": "Géant Dynastie revient sur sa relecture drill de « Bokoko » dans le premier épisode d’Urban Culture Speaks.",
+      "date": "2022-04-05",
+      "dateLabel": "Entretien du",
+      "place": "Archives",
+      "cover": "https://i.ytimg.com/vi/RestsJpVA9c/hqdefault.jpg",
+      "coverAlt": "Vignette du premier épisode d’Urban Culture Speaks avec Géant Dynastie",
+      "credit": "Vignette du podcast. Chaîne Urban Culture 242.",
+      "video": {
+        "provider": "youtube",
+        "url": "https://www.youtube.com/watch?v=RestsJpVA9c",
+        "label": "Voir l’entretien",
+        "preview": "RestsJpVA9c"
+      },
+      "excerptSeconds": 45,
+      "chapters": [
+        {
+          "title": "De « Bokoko » à « Bokoko Drill »",
+          "paragraphs": [
+            "« Bokoko Drill » part d’un morceau existant, « Bokoko », que Géant Dynastie reprend dans un registre drill. C’est cette relecture que le groupe vient présenter dans le premier épisode d’Urban Culture Speaks."
+          ]
+        },
+        {
+          "title": "Le premier Urban Culture Speaks",
+          "paragraphs": [
+            "Publié le 5 avril 2022, l’épisode inaugure une série d’entretiens consacrés aux artistes et à leurs projets. La discussion complète est disponible sur la chaîne du média."
+          ]
+        }
+      ],
+      "related": [
+        "sharone-dolhoua-eviter",
+        "scarysama-bala-bala"
+      ],
+      "sources": [
+        {
+          "label": "Épisode original sur la chaîne Urban Culture 242",
+          "url": "https://www.youtube.com/watch?v=RestsJpVA9c"
+        }
+      ]
+    }
+  ]
+}

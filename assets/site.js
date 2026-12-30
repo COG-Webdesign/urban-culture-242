@@ -31,6 +31,16 @@ const duration = document.querySelector("#duration");
 const playerTitle = document.querySelector("#player-title");
 const playerCover = document.querySelector(".player-cover");
 const status = document.querySelector(".player-status");
+const miniStatus = document.createElement("span");
+miniStatus.setAttribute("role", "status");
+mini.append(miniStatus);
+const trackStatuses = catalogueRows.map(row => {
+  const message = document.createElement("p");
+  message.className = "track-status";
+  message.setAttribute("role", "status");
+  row.append(message);
+  return message;
+});
 const spectrum = document.querySelector(".spectrum");
 const canvas = spectrum.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,7 +87,7 @@ function updatePlayback() {
     const trackPlaying = active && playing;
     for (const button of entry.buttons) {
       button.toggleAttribute("data-playing", trackPlaying);
-      button.setAttribute("aria-label", `${trackPlaying ? "Mettre en pause" : "Lire"} ${entry.title}`);
+      button.querySelector(".track-action").textContent = trackPlaying ? "Mettre en pause" : "Lire";
       setIcon(button, trackPlaying);
     }
   }
@@ -148,11 +158,21 @@ function refreshSpectrum() {
   if (active) spectrumFrame = requestAnimationFrame(refreshSpectrum);
 }
 
+function playbackError(message) {
+  status.textContent = message;
+  miniStatus.textContent = message ? "Lecture impossible" : "";
+  trackStatuses.forEach((element, index) => {
+    element.textContent = index === selected ? message : "";
+  });
+}
+
 function play() {
-  status.textContent = "";
+  playbackError("");
+  const index = selected;
+  if (audio.error) audio.load();
   initAnalyser();
   audio.play().catch((error) => {
-    if (error.name !== "AbortError") status.textContent = "Impossible de lire cet extrait. Réessaie avec le bouton de lecture.";
+    if (index === selected && error.name !== "AbortError") playbackError("Lecture impossible. Appuyez à nouveau sur lecture pour réessayer.");
   });
 }
 
@@ -167,7 +187,7 @@ function selectTrack(index, playNow) {
 }
 
 function togglePlayback() {
-  if (audio.paused || audio.ended) play();
+  if (audio.error || audio.paused || audio.ended) play();
   else audio.pause();
 }
 
@@ -243,7 +263,7 @@ audio.addEventListener("ended", () => {
   if (selected + 1 < tracks.length) selectTrack(selected + 1, true);
 });
 audio.addEventListener("error", () => {
-  status.textContent = "Cet extrait est indisponible.";
+  playbackError("Extrait indisponible. Appuyez à nouveau sur lecture pour réessayer.");
   updatePlayback();
   refreshSpectrum();
 });
@@ -299,6 +319,7 @@ const anchors = {
   catalogue: "musique",
   dates: "scene",
   portraits: "publications",
+  instagram: "publications",
   speaks: "publications",
   lives: "publications",
   stories: "publications",
@@ -332,6 +353,23 @@ function measureGallery() {
   gallery.style.setProperty("--scroll-runway", `${Math.round(travel * 1.12)}px`);
 }
 
+// Convert the focused card's horizontal position to the same vertical
+// scroll range used by the sticky gallery, in either tab direction.
+galleryTrack.addEventListener("focusin", event => {
+  if (!pinnedMotion.matches || !event.target.matches("a:focus-visible")) return;
+  const card = event.target.getBoundingClientRect();
+  const track = galleryTrack.getBoundingClientRect();
+  const width = galleryWindow.clientWidth;
+  const travel = galleryTrack.scrollWidth - width;
+  if (travel <= 0) return;
+  const distance = gallery.offsetHeight - gallery.querySelector(".scroll-pin").offsetHeight;
+  const center = card.left - track.left + (card.width - width) / 2;
+  const phase = Math.max(0, Math.min(1, center / travel));
+  const top = window.scrollY + gallery.getBoundingClientRect().top;
+  window.scrollTo({ top: top + distance * (.045 + phase / 1.1), behavior: "instant" });
+  scheduleScroll();
+});
+
 function findView(hash) {
   return views.find((view) => view.dataset.view === (anchors[hash] || hash)) || views[0];
 }
@@ -360,14 +398,15 @@ function renderView(focusHeading) {
   }
 
   const navHash = hash === "galerie" ? "#galerie" : `#${next.dataset.view}`;
+  document.querySelector(".footer-return").hash = next.dataset.view;
   for (const link of navLinks) {
     if (link.hash === navHash) link.setAttribute("aria-current", hash === "galerie" ? "location" : "page");
     else link.removeAttribute("aria-current");
   }
 
   if (anchor) anchor.scrollIntoView({ behavior: still.matches || changed ? "instant" : "smooth" });
-  else if (focusHeading && !changed) window.scrollTo({ top: 0, behavior: still.matches ? "instant" : "smooth" });
   if (focusHeading) (anchor || next).querySelector("h1, h2").focus({ preventScroll: true });
+  if (!anchor && focusHeading && !changed) window.scrollTo({ top: 0, behavior: "instant" });
   if (changed) window.urbanMotion?.mount(next);
   scheduleScroll();
 }
@@ -417,10 +456,14 @@ function resizeScroll() {
 }
 
 for (const link of document.querySelectorAll('a[href^="#"]')) {
-  if (link.hash === "#contenu") continue;
   link.addEventListener("click", (event) => {
     if (event.button || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
+    if (link.hash === "#contenu") {
+      activeView.querySelector("h1").focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     showView(true);
   });
